@@ -1,9 +1,7 @@
 {
-  "name": "wxt-starter",
-  "version": "0.0.0",
-  "private": true,
-  "description": "manifest.json description",
-  "type": "module",
+  "name": "usage-limits-for-gemini",
+  "version": "1.0.0",
+  "description": "Displays your remaining Gemini usage limits directly inside the chat interface.",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
@@ -11,13 +9,6 @@
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
-    "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
-  },
-  "devDependencies": {
-    "typescript": "^5.9.3",
-    "vite": "^8.1.5",
-    "web-ext": "^10.5.0",
-    "wxt": "^0.21.3"
   }
 }
