@@ -1,2 +1,29 @@
 # gemini-limits
+
 Lightweight, local-only browser extension that displays Gemini usage limits directly in the chat input.
+
+## Development
+
+```bash
+bun install
+bun run dev:firefox
+```
+
+### Persisting your session (optional)
+
+By default, WXT launches a clean temporary browser profile on every run. To stay logged into your Google account during development:
+
+1. Create a local profile directory:
+   ```bash
+   mkdir -p .wxt/firefox-profile
+   ```
+
+2. Create `web-ext.config.ts` in the project root (already ignored by Git):
+   ```ts
+   import { defineWebExtConfig } from 'wxt';
+
+   export default defineWebExtConfig({
+     firefoxProfile: '.wxt/firefox-profile',
+     keepProfileChanges: true,
+   });
+   ```
