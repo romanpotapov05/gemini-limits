@@ -2,6 +2,11 @@
 
 Lightweight, local-only browser extension that displays Gemini usage limits directly in the chat input.
 
+## Install
+
+- [Install for Chrome](https://chromewebstore.google.com/detail/usage-limits-for-gemini/limakandijkegdcfhjpchnadmebfbajn) from the Chrome Web Store
+- [Install for Firefox](https://addons.mozilla.org/en-US/firefox/addon/usage-limits-for-gemini/) from Firefox Add-ons
+
 ## Development
 
 ```bash
