@@ -32,3 +32,8 @@ By default, WXT launches a clean temporary browser profile on every run. To stay
      keepProfileChanges: true,
    });
    ```
+
+## Tests
+
+After `bun install`, run `bun run test`. The suite runs offline with synthetic
+Gemini responses. See [tested scenarios and limitations](tests/README.md).

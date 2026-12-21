@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Displays your remaining Gemini usage limits directly inside the chat interface.",
   "scripts": {
+    "test": "bun test",
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt build",
@@ -12,6 +13,7 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
+    "linkedom": "0.18.15",
     "typescript": "^7.0.2",
     "wxt": "^0.21.5"
   }

@@ -5,6 +5,7 @@
     "": {
       "name": "wxt-starter",
       "devDependencies": {
+        "linkedom": "0.18.15",
         "typescript": "^7.0.2",
         "wxt": "^0.21.5",
       },
