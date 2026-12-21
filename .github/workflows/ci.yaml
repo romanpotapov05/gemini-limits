@@ -13,8 +13,9 @@ jobs:
     name: Run Tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     concurrency:
-      group: test-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+      group: test-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
     steps:
@@ -30,15 +31,16 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Run tests
-        run: bun test
+        run: bun run test
 
   build-chrome:
     name: Build Chrome
     runs-on: ubuntu-latest
     needs: test
     timeout-minutes: 10
+
     concurrency:
-      group: build-chrome-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+      group: build-chrome-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
     steps:
@@ -60,7 +62,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: chrome-build
-          path: .output/*-chrome.zip
+          include-hidden-files: true
+          path: .output/usage-limits-for-gemini-*-chrome.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -69,8 +72,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     timeout-minutes: 10
+
     concurrency:
-      group: build-firefox-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+      group: build-firefox-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
     steps:
@@ -92,8 +96,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: firefox-build
+          include-hidden-files: true
           path: |
-            .output/*-firefox.zip
-            .output/*-sources.zip
+            .output/usage-limits-for-gemini-*-firefox.zip
+            .output/usage-limits-for-gemini-*-sources.zip
           if-no-files-found: error
           retention-days: 14
